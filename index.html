@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zunaisha Zaryab | Professional Portfolio</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --surface-color: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --accent-primary: #10b981; /* Vibrant Green */
+            --accent-secondary: #059669;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        /* Dark Mode variables for user's mixed request (we'll implement a toggle!) */
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --accent-primary: #10b981;
+            --accent-secondary: #34d399;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            cursor: none; /* For custom cursor */
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        h1, h2, h3, h4, h5, h6, .brand-name {
+            font-family: 'Syne', sans-serif;
+            color: var(--text-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 4px;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        }
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent-primary);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s ease, width 0.2s, height 0.2s, border-color 0.2s;
+            opacity: 0.5;
+        }
+
+        /* Particle Canvas */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links li a {
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li a:hover::after, .nav-links li a.active::after {
+            width: 100%;
+        }
+
+        .nav-links li a:hover {
+            color: var(--accent-primary);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent-primary);
+            transform: scale(1.1);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-align: center;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-primary);
+            border: 2px solid var(--accent-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-image {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            border: 3px solid var(--accent-primary);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 8s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 8s ease-in-out infinite alternate-reverse;
+            box-shadow: var(--glass-shadow);
+            object-fit: cover;
+            aspect-ratio: 1/1;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(120deg, var(--accent-primary), #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero-text h2 {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Common Section Styles */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            margin-top: 10px;
+            width: 50px;
+            height: 4px;
+            background: var(--accent-primary);
+            border-radius: 2px;
+        }
+
+        /* About & Skills */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .skills-container h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-badge {
+            background: var(--bg-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 500;
+            color: var(--text-primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .skill-badge:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--surface-color);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.15);
+        }
+
+        .project-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .project-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.15);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .project-img-overlay .overlay-text {
+            color: white;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .project-img-overlay .overlay-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-img-overlay .overlay-links a {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-img-overlay .overlay-links a:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            transform: scale(1.15);
+        }
+
+        .project-card:hover .project-img-overlay {
+            opacity: 1;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags span {
+            font-size: 0.8rem;
+            padding: 0.2rem 0.8rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-primary);
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .project-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-color);
+            color: var(--text-secondary);
+        }
+
+        .project-links a i {
+            font-size: 1rem;
+        }
+
+        .project-links a.github-link:hover {
+            background: #24292f;
+            color: white;
+            border-color: #24292f;
+        }
+        [data-theme="dark"] .project-links a.github-link:hover {
+            background: #f0f6fc;
+            color: #24292f;
+            border-color: #f0f6fc;
+        }
+
+        .project-links a.live-link:hover {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--surface-color);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-primary);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--accent-primary);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card .btn-inquiry {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            border: 2px solid var(--accent-primary);
+            background: transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .service-card .btn-inquiry:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Find Me On / Platforms Section */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .platform-card {
+            background: var(--surface-color);
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
+        }
+
+        .platform-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.2rem;
+            transition: var(--transition);
+        }
+
+        .platform-icon.github {
+            background: rgba(36, 41, 47, 0.1);
+            color: #24292f;
+        }
+        [data-theme="dark"] .platform-icon.github {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f0f6fc;
+        }
+
+        .platform-icon.linkedin {
+            background: rgba(10, 102, 194, 0.1);
+            color: #0a66c2;
+        }
+
+        .platform-icon.upwork {
+            background: rgba(20, 163, 0, 0.1);
+            color: #14a800;
+        }
+
+        .platform-icon.fiverr {
+            background: rgba(27, 190, 66, 0.1);
+            color: #1dbf73;
+        }
+
+        .platform-card:hover .platform-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .platform-card:hover .platform-icon.github {
+            background: #24292f;
+            color: white;
+        }
+        .platform-card:hover .platform-icon.linkedin {
+            background: #0a66c2;
+            color: white;
+        }
+        .platform-card:hover .platform-icon.upwork {
+            background: #14a800;
+            color: white;
+        }
+        .platform-card:hover .platform-icon.fiverr {
+            background: #1dbf73;
+            color: white;
+        }
+
+        .platform-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .platform-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .platform-card .visit-link {
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .platform-card:hover .visit-link {
+            letter-spacing: 1px;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-details p {
+            color: var(--text-secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            border: 1px solid var(--glass-border);
+        }
+
+        .social-links a.social-github:hover {
+            background: #24292f;
+            color: white;
+            border-color: #24292f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(36, 41, 47, 0.3);
+        }
+        [data-theme="dark"] .social-links a.social-github:hover {
+            background: #f0f6fc;
+            color: #24292f;
+        }
+
+        .social-links a.social-linkedin:hover {
+            background: #0a66c2;
+            color: white;
+            border-color: #0a66c2;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(10, 102, 194, 0.3);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-color);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content, .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .hero-image {
+                grid-row: 1; /* Image first on mobile */
+                margin-bottom: 2rem;
+            }
+            .hero-text p {
+                margin: 0 auto 2.5rem;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem 0;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Download CV Button */
+        .btn-cv {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), #3b82f6);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+            text-decoration: none;
+            margin-top: 0.5rem;
+        }
+
+        .btn-cv:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 8px 30px rgba(16, 185, 129, 0.45);
+            color: white;
+        }
+
+        .btn-cv i {
+            font-size: 1.2rem;
+        }
+
+        /* Skill Categories */
+        .skill-category {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-category-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-category-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--glass-border);
+        }
+
+        /* AI Chatbot */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), #3b82f6);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 9000;
+            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: chatPulse 2s ease-in-out infinite;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(16, 185, 129, 0.5);
+        }
+
+        @keyframes chatPulse {
+            0%, 100% { box-shadow: 0 6px 25px rgba(16, 185, 129, 0.4); }
+            50% { box-shadow: 0 6px 35px rgba(16, 185, 129, 0.6), 0 0 0 10px rgba(16, 185, 129, 0.1); }
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            max-height: 500px;
+            background: var(--surface-color);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border: 1px solid var(--glass-border);
+            z-index: 9000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: chatSlideUp 0.3s ease;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        @keyframes chatSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--accent-primary), #3b82f6);
+            color: white;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chatbot-header .bot-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-header .bot-info h4 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+            color: white;
+        }
+
+        .chatbot-header .bot-info span {
+            font-size: 0.75rem;
+            opacity: 0.85;
+        }
+
+        .chatbot-header .close-chat {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .chatbot-header .close-chat:hover {
+            opacity: 1;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            max-height: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-msg {
+            max-width: 85%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .chat-msg.bot {
+            background: var(--bg-color);
+            color: var(--text-primary);
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .chat-msg.user {
+            background: var(--accent-primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+            align-self: flex-end;
+        }
+
+        .chatbot-input {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-color);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chatbot-input input:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .chatbot-input button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .chatbot-input button:hover {
+            background: var(--accent-secondary);
+            transform: scale(1.05);
+        }
+
+        .chat-quick-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .chat-quick-btns button {
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            border: 1px solid var(--accent-primary);
+            background: transparent;
+            color: var(--accent-primary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chat-quick-btns button:hover {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .chatbot-window {
+                width: calc(100vw - 30px);
+                right: 15px;
+                bottom: 90px;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: -400px;
+            z-index: 99999;
+            background: var(--surface-color);
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--accent-primary);
+            transition: right 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            min-width: 320px;
+        }
+
+        .toast.show {
+            right: 30px;
+        }
+
+        .toast-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .toast-text h5 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+            color: var(--text-primary);
+        }
+
+        .toast-text p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .toast-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.2rem;
+            flex-shrink: 0;
+            transition: color 0.2s;
+        }
+
+        .toast-close:hover {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 480px) {
+            .toast {
+                min-width: calc(100vw - 40px);
+                right: -100vw;
+            }
+            .toast.show {
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container nav-container">
+            <a href="#home" class="brand">
+                <i class="fa-solid fa-code"></i> Zunaisha's Portfolio
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#platforms">Find Me On</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="theme-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="container hero-content">
+            <div class="hero-image fade-in">
+                <!-- Replace src with actual user picture path -->
+                <img src="./profile.jpg" alt="Zunaisha Zaryab">
+            </div>
+            <div class="hero-text fade-in">
+                <h2>Hi, I'm</h2>
+                <h1><span>Zunaisha Zaryab</span></h1>
+                <h2>Full Stack Developer & AI Specialist</h2>
+                <p>I create beautiful, responsive web experiences and powerful backend solutions using React, Next.js, Python, and Django. Passionate about building intelligent applications that bridge design and functionality.</p>
+
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-outline">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Skills Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">About Me</h2>
+            <div class="about-content fade-in">
+                <div class="about-text">
+                    <h3>Full Stack Developer & Python Specialist</h3>
+                    <p>I'm Zunaisha Zaryab — a passionate full stack developer, Python specialist, and AI enthusiast from <strong>Lahore, Punjab, Pakistan</strong>. Currently studying at <strong>Codes College</strong>, I have hands-on experience building everything from sleek frontends to robust backends and engaging games.</p>
+                    <p>With expertise in modern frameworks like React, Next.js, and backend technologies like Python, Django, and SQL databases, I deliver production-ready solutions with a keen eye for design. I'm also experienced in game development with Pygame and creating intelligent, AI-powered applications.</p>
+                    <p>Available for freelance work on <strong>Upwork</strong> and <strong>Fiverr Pro</strong> — let's build something amazing together!</p>
+                    <a href="./zunaisha-cv.pdf" download="Zunaisha_Zaryab_CV.pdf" class="btn-cv">
+                        <i class="fa-solid fa-download"></i> Download My CV
+                    </a>
+                </div>
+                <div class="skills-container">
+                    <h4>Technical Skills</h4>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Frontend</div>
+                        <div class="skills-grid">
+                            <div class="skill-badge"><i class="fa-brands fa-react"></i> React JS</div>
+                            <div class="skill-badge"><i class="fa-brands fa-react"></i> Next.JS</div>
+                            <div class="skill-badge"><i class="fa-brands fa-html5"></i> HTML5</div>
+                            <div class="skill-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+                            <div class="skill-badge"><i class="fa-brands fa-js"></i> JavaScript</div>
+                            <div class="skill-badge"><i class="fa-brands fa-bootstrap"></i> Bootstrap</div>
+                            <div class="skill-badge"><i class="fa-solid fa-wind"></i> Tailwind CSS</div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Backend</div>
+                        <div class="skills-grid">
+                            <div class="skill-badge"><i class="fa-brands fa-python"></i> Python</div>
+                            <div class="skill-badge"><i class="fa-solid fa-server"></i> Django</div>
+                            <div class="skill-badge"><i class="fa-solid fa-database"></i> SQL Databases</div>
+                            <div class="skill-badge"><i class="fa-solid fa-gamepad"></i> Pygame</div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Tools & Design</div>
+                        <div class="skills-grid">
+                            <div class="skill-badge"><i class="fa-brands fa-git-alt"></i> Git</div>
+                            <div class="skill-badge"><i class="fa-brands fa-github"></i> Github</div>
+                            <div class="skill-badge"><i class="fa-brands fa-chrome"></i> Chrome Extensions</div>
+                            <div class="skill-badge"><i class="fa-brands fa-figma"></i> Figma UI/UX</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title fade-in">My Projects</h2>
+            <div class="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card fade-in">
+                    <div class="project-img-wrapper">
+                        <img src="./project_beauty.png" alt="Beauty Salon">
+                        <div class="project-img-overlay">
+                            <span class="overlay-text">View Details</span>
+                            <div class="overlay-links">
+                                <a href="https://github.com/zunaishazaryab-droid" target="_blank" title="Source Code"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://github.com/zunaishazaryab-droid" target="_blank" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Luxury Beauty Salon</h3>
+                        <div class="project-tags">
+                            <span>React.js</span>
+                            <span>Tailwind</span>
+                            <span>UI/UX</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">A premier beauty salon platform with appointment booking, elegant dark mode UI, and premium services catalog.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/zunaishazaryab-droid" target="_blank" class="github-link"><i class="fa-brands fa-github"></i> Code</a>
+                            <a href="https://github.com/zunaishazaryab-droid" target="_blank" class="live-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card fade-in">
+                    <div class="project-img-wrapper">
+                        <img src="./project_job.png" alt="Job Portal">
+                        <div class="project-img-overlay">
+                            <span class="overlay-text">View Details</span>
+                            <div class="overlay-links">
+                                <a href="https://github.com/zunaishazaryab-droid" target="_blank" title="Source Code"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://github.com/zunaishazaryab-droid" target="_blank" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Job Portal Platform</h3>
+                        <div class="project-tags">
+                            <span>Next.js</span>
+                            <span>React</span>
+                            <span>AI ATS</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">An AI-driven job portal connecting top-tier employers with candidates, featuring resume analysis and high matching accuracy.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/zunaishazaryab-droid" target="_blank" class="github-link"><i class="fa-brands fa-github"></i> Code</a>
+                            <a href="https://github.com/zunaishazaryab-droid" target="_blank" class="live-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card fade-in">
+                    <div class="project-img-wrapper">
+                        <img src="./project_brain.png" alt="BrainBuddy AI">
+                        <div class="project-img-overlay">
+                            <span class="overlay-text">View Details</span>
+                            <div class="overlay-links">
+                                <a href="https://github.com/zunaishazaryab-droid" target="_blank" title="Source Code"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://github.com/zunaishazaryab-droid" target="_blank" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">BrainBuddy AI</h3>
+                        <div class="project-tags">
+                            <span>React</span>
+                            <span>Chart.js</span>
+                            <span>AI Tools</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">An ultimate AI companion dashboard designed to supercharge brain power, learning, and overall productivity.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/zunaishazaryab-droid" target="_blank" class="github-link"><i class="fa-brands fa-github"></i> Code</a>
+                            <a href="https://github.com/zunaishazaryab-droid" target="_blank" class="live-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card fade-in">
+                    <div class="project-img-wrapper">
+                        <img src="./project_forget.png" alt="Forget to Win Game">
+                        <div class="project-img-overlay">
+                            <span class="overlay-text">View Details</span>
+                            <div class="overlay-links">
+                                <a href="https://github.com/zunaishazaryab-droid" target="_blank" title="Source Code"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://github.com/zunaishazaryab-droid" target="_blank" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Forget to Win</h3>
+                        <div class="project-tags">
+                            <span>Vanilla JS</span>
+                            <span>HTML5 Canvas</span>
+                            <span>CSS3</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">A cyberpunk-themed browser game challenging user focus and memory, where losing memory is the ultimate victory.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/zunaishazaryab-droid" target="_blank" class="github-link"><i class="fa-brands fa-github"></i> Code</a>
+                            <a href="https://github.com/zunaishazaryab-droid" target="_blank" class="live-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title fade-in">My Services</h2>
+            <div class="services-grid">
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Building custom, scalable, and secure web applications built with modern technologies like React and Next.js.</p>
+                    <a href="#contact" class="btn-inquiry"><i class="fa-solid fa-paper-plane"></i> Book a Consultation</a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3>Responsive Design</h3>
+                    <p>Creating websites that look and function perfectly across all devices, ensuring a seamless experience for every user.</p>
+                    <a href="#contact" class="btn-inquiry"><i class="fa-solid fa-paper-plane"></i> Book a Consultation</a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Integrating AI solutions, machine learning models, and smart automation to build intelligent applications.</p>
+                    <a href="#contact" class="btn-inquiry"><i class="fa-solid fa-paper-plane"></i> Book a Consultation</a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>UI/UX Design</h3>
+                    <p>Designing intuitive, aesthetic, and user-centric interfaces that convert visitors into loyal customers.</p>
+                    <a href="#contact" class="btn-inquiry"><i class="fa-solid fa-paper-plane"></i> Book a Consultation</a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3>Full Stack Developer</h3>
+                    <p>Developing end-to-end web applications — from responsive frontends with React/Next.js to robust backends with Node.js, APIs, and databases.</p>
+                    <a href="#contact" class="btn-inquiry"><i class="fa-solid fa-paper-plane"></i> Book a Consultation</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Find Me On / Freelance Platforms Section -->
+    <section id="platforms">
+        <div class="container">
+            <h2 class="section-title fade-in">Find Me On</h2>
+            <div class="platforms-grid">
+
+                <a href="https://github.com/zunaishazaryab-droid" target="_blank" class="platform-card fade-in">
+                    <div class="platform-icon github">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <h3>GitHub</h3>
+                    <p>Explore my open-source projects, repositories, and code contributions.</p>
+                    <span class="visit-link">Visit Profile →</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/zunaisha-zaryab-6b737839a/" target="_blank" class="platform-card fade-in">
+                    <div class="platform-icon linkedin">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </div>
+                    <h3>LinkedIn</h3>
+                    <p>Connect with me professionally and view my career journey and endorsements.</p>
+                    <span class="visit-link">Visit Profile →</span>
+                </a>
+
+                <a href="https://www.upwork.com/freelancers/~015ec94b61cb86d9ac" target="_blank" class="platform-card fade-in">
+                    <div class="platform-icon upwork">
+                        <i class="fa-brands fa-upwork"></i>
+                    </div>
+                    <h3>Upwork</h3>
+                    <p>Hire me for freelance projects — web development, AI solutions, and more.</p>
+                    <span class="visit-link">Visit Profile →</span>
+                </a>
+
+                <a href="https://www.fiverr.com/zunaishazaryab" target="_blank" class="platform-card fade-in">
+                    <div class="platform-icon fiverr">
+                        <i class="fa-solid fa-f"></i>
+                    </div>
+                    <h3>Fiverr Pro</h3>
+                    <p>Check out my professional gigs and services on Fiverr's premium marketplace.</p>
+                    <span class="visit-link">Visit Profile →</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in">Contact Me</h2>
+            <div class="contact-container fade-in">
+                
+                <div class="contact-info">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Let's Work Together</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">I'm currently available for freelance work or full-time roles. If you have a project that needs some creative touch, I'd love to hear about it.</p>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Lahore, Punjab</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>zunaishazaryab@gmail.com</p>
+                        </div>
+                    </div>
+                    
+
+
+                    <div class="social-links">
+                        <a href="https://github.com/zunaishazaryab-droid" target="_blank" title="GitHub" class="social-github"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/zunaisha-zaryab-6b737839a/" target="_blank" title="LinkedIn" class="social-linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contact-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Send Message</button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="toast-text">
+            <h5>Message Sent! 🎉</h5>
+            <p>Zunaisha will reply within 24 hours.</p>
+        </div>
+        <button class="toast-close" onclick="hideToast()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- AI Chatbot -->
+    <button class="chatbot-toggle" id="chatbot-toggle" title="Chat with AI Assistant">
+        <i class="fa-solid fa-robot"></i>
+    </button>
+
+    <div class="chatbot-window" id="chatbot-window">
+        <div class="chatbot-header">
+            <div class="bot-avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="bot-info">
+                <h4>Zunaisha's AI Assistant</h4>
+                <span>🟢 Online — Ask me anything!</span>
+            </div>
+            <button class="close-chat" id="close-chat"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="chat-msg bot">
+                Hi there! 👋 I'm Zunaisha's AI Assistant. Ask me about her <strong>projects</strong>, <strong>skills</strong>, or how to <strong>hire her</strong>!
+                <div class="chat-quick-btns">
+                    <button onclick="sendQuickMsg('Tell me about her projects')">📁 Projects</button>
+                    <button onclick="sendQuickMsg('What are her skills?')">💡 Skills</button>
+                    <button onclick="sendQuickMsg('How can I hire her?')">🤝 Hire Her</button>
+                    <button onclick="sendQuickMsg('What services does she offer?')">🛠 Services</button>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chat-input" placeholder="Ask me something..." autocomplete="off">
+            <button id="chat-send"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Zunaisha Zaryab. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorRing = document.querySelector('.cursor-ring');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 4}px)`;
+            cursorRing.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+        });
+
+        // Add hover effect for links and buttons
+        const interactables = document.querySelectorAll('a, button, input, textarea');
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorRing.style.width = '60px';
+                cursorRing.style.height = '60px';
+                cursorRing.style.transform = `translate(calc(${cursorRing.style.transform.split('px')[0]}px - 10px), calc(${cursorRing.style.transform.split('px')[1]}px - 10px))`;
+                cursorRing.style.borderColor = 'var(--text-primary)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorRing.style.width = '40px';
+                cursorRing.style.height = '40px';
+                cursorRing.style.borderColor = 'var(--accent-primary)';
+            });
+        });
+
+        // Theme Toggle
+        const themeBtn = document.getElementById('theme-btn');
+        const root = document.documentElement;
+        let isDark = false;
+
+        themeBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            if(isDark) {
+                root.setAttribute('data-theme', 'dark');
+                themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+                drawParticles(true);
+            } else {
+                root.removeAttribute('data-theme');
+                themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+                drawParticles(false);
+            }
+        });
+
+        // Scroll Animation (Intersection Observer)
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // Navigation Active State Update on Scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links li a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Particle Canvas Background
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        const mouse = {
+            x: null,
+            y: null,
+            radius: 150
+        }
+
+        window.addEventListener('mousemove', (event) => {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                
+                // Interaction
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+                if(distance < mouse.radius + this.size) {
+                    if(mouse.x < this.x && this.x < canvas.width - this.size * 10) {
+                        this.x += 10;
+                    }
+                    if(mouse.x > this.x && this.x > this.size * 10) {
+                        this.x -= 10;
+                    }
+                    if(mouse.y < this.y && this.y < canvas.height - this.size * 10) {
+                        this.y += 10;
+                    }
+                    if(mouse.y > this.y && this.y > this.size * 10) {
+                        this.y -= 10;
+                    }
+                }
+
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for(let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 3) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 1) - 0.5;
+                let directionY = (Math.random() * 1) - 0.5;
+                let color = isDark ? 'rgba(16, 185, 129, 0.3)' : 'rgba(16, 185, 129, 0.2)';
+                
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            
+            for(let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connectParticles();
+        }
+
+        function connectParticles() {
+            let opacityValue = 1;
+            for(let a = 0; a < particlesArray.length; a++) {
+                for(let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + 
+                                   ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if(distance < (canvas.width / 7) * (canvas.height / 7)) {
+                        opacityValue = 1 - (distance / 20000);
+                        let lineColor = isDark ? `rgba(16, 185, 129, ${opacityValue * 0.2})` : `rgba(16, 185, 129, ${opacityValue * 0.15})`;
+                        ctx.strokeStyle = lineColor;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function drawParticles(dark) {
+            isDark = dark;
+            initParticles();
+        }
+
+        initParticles();
+        animateParticles();
+
+        // =============================================
+        // AI Chatbot Logic
+        // =============================================
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const closeChat = document.getElementById('close-chat');
+        const chatInput = document.getElementById('chat-input');
+        const chatSend = document.getElementById('chat-send');
+        const chatMessages = document.getElementById('chatbot-messages');
+
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+            chatbotToggle.innerHTML = chatbotWindow.classList.contains('active')
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-robot"></i>';
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatbotWindow.classList.remove('active');
+            chatbotToggle.innerHTML = '<i class="fa-solid fa-robot"></i>';
+        });
+
+        function appendMsg(text, sender) {
+            const div = document.createElement('div');
+            div.classList.add('chat-msg', sender);
+            div.innerHTML = text;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotReply(msg) {
+            const m = msg.toLowerCase();
+            if (m.includes('project') || m.includes('work') || m.includes('portfolio')) {
+                return "Zunaisha has built some amazing projects! 🚀 Her top ones are:<br><strong>1. Luxury Beauty Salon</strong> — React.js + TailwindCSS<br><strong>2. Job Portal Platform</strong> — Next.js + AI ATS<br><strong>3. BrainBuddy AI</strong> — React + Chart.js + AI Tools<br>Check out the Projects section above for live demos & code!";
+            } else if (m.includes('skill') || m.includes('tech') || m.includes('language') || m.includes('framework')) {
+                return "Zunaisha is a <strong>Full Stack Developer</strong> skilled in:<br>🎨 <strong>Frontend:</strong> React, Next.js, HTML5, CSS3, JS, Tailwind<br>⚙️ <strong>Backend:</strong> Python, Django, SQL<br>🛠 <strong>Tools:</strong> Git, GitHub, Figma, AI Integration";
+            } else if (m.includes('hire') || m.includes('contact') || m.includes('available') || m.includes('freelance')) {
+                return "Zunaisha is <strong>available for hire</strong>! 🎉<br>You can reach her via:<br>📧 zunaishazaryab@gmail.com<br>💼 Upwork & Fiverr Pro<br>Or use the <strong>Contact form</strong> below — she replies within 24 hours!";
+            } else if (m.includes('service') || m.includes('offer') || m.includes('do')) {
+                return "Zunaisha offers these professional services:<br>✅ Web Development (React / Next.js)<br>✅ Full Stack Development<br>✅ AI & Machine Learning Integration<br>✅ UI/UX Design (Figma)<br>✅ Responsive Design<br>Click 'Book a Consultation' on any service card!";
+            } else if (m.includes('hello') || m.includes('hi') || m.includes('hey')) {
+                return "Hello! 👋 Great to meet you! I'm here to help you learn about Zunaisha Zaryab — a passionate Full Stack Developer & AI Specialist. What would you like to know?";
+            } else if (m.includes('location') || m.includes('where') || m.includes('based') || m.includes('from')) {
+                return "Zunaisha is based in <strong>Lahore, Punjab, Pakistan</strong> 🇵🇰 and works with clients worldwide via Upwork and Fiverr!";
+            } else if (m.includes('github') || m.includes('code') || m.includes('repo')) {
+                return "You can find all of Zunaisha's code on GitHub: <a href='https://github.com/ZunaishaZaryab' target='_blank' style='color:var(--accent-primary)'>github.com/ZunaishaZaryab</a> 🐙";
+            } else if (m.includes('linkedin')) {
+                return "Connect with Zunaisha on LinkedIn: <a href='https://www.linkedin.com/in/zunaisha-zaryab-6b737839a/' target='_blank' style='color:var(--accent-primary)'>View Profile</a> 💼";
+            } else {
+                return "Hmm, I'm not sure about that! 🤔 Try asking about her <strong>projects</strong>, <strong>skills</strong>, <strong>services</strong>, or how to <strong>hire her</strong>. I'm always learning!";
+            }
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            appendMsg(text, 'user');
+            chatInput.value = '';
+            setTimeout(() => {
+                appendMsg(getBotReply(text), 'bot');
+            }, 600);
+        }
+
+        function sendQuickMsg(text) {
+            appendMsg(text, 'user');
+            setTimeout(() => {
+                appendMsg(getBotReply(text), 'bot');
+            }, 600);
+        }
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // =============================================
+        // Contact Form — Toast Notification
+        // =============================================
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('contact-form');
+            const btn = form.querySelector('button[type="submit"]');
+
+            // Show loading state
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+
+            // Simulate sending (replace with real EmailJS / backend call if needed)
+            setTimeout(() => {
+                form.reset();
+                btn.innerHTML = 'Send Message';
+                btn.disabled = false;
+                showToast();
+            }, 1200);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => hideToast(), 5000);
+        }
+
+        function hideToast() {
+            document.getElementById('toast').classList.remove('show');
+        }
+        
+    </script>
+</body>
+</html>
